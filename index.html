@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yo! BFF Snooker Lounge</title>
+<meta name="description" content="Yo! BFF Snooker Lounge, Sector 22, Gurugram. Premium snooker and pool tables, PS4 gaming and a café under one roof. Open daily 10 AM to 11:30 PM.">
+<meta name="theme-color" content="#07100c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium members' lounge, confident and warm; quiet luxury, never loud
+   IDEA: a private snooker room at night: one hanging lamp, polished brass, baize glowing in the dark
+   PICTURE: the table lit from above in a cone of warm light, balls racked, cue on the white
+   COLOUR and TYPE: near-black green room, emerald baize, brass gold hairlines, ivory text, red ball accent; Playfair Display + Inter
+   LAYOUT: full-height hero, then alternating dark bands framed by gold rules; content to 1200px */
+:root{color-scheme:dark;--bg:#07100c;--bg2:#0b1712;--card:rgba(255,255,255,.035);--ink:#f2ebdc;--soft:#a9a597;--gold:#d8b263;--gold2:#a8843f;--line:rgba(216,178,99,.22);--em:#13804f;--red:#c8202c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .45em;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6.2vw,72px)}h2{font-size:clamp(32px,4.2vw,50px)}h3{font-size:23px;font-weight:600}
+h1 em,h2 em{font-style:italic;font-weight:600;color:var(--gold)}
+p{margin:0 0 1em;max-width:60ch;color:var(--soft)}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,18px);position:relative}
+.band+.band{border-top:1px solid var(--line)}
+.kick{display:block;color:var(--gold);font-size:15px;font-weight:500;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn.gold{background:linear-gradient(180deg,#e9c97f,#c49a48);color:#1a1206;box-shadow:0 10px 30px rgba(216,178,99,.25)}
+.btn.gold:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(216,178,99,.35)}
+.btn.line{border-color:var(--line);color:var(--ink);background:rgba(255,255,255,.03)}.btn.line:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tbc{display:inline-block;font:500 12px/1.4 Inter,sans-serif;padding:2px 8px;border:1px dashed var(--gold);color:var(--gold);border-radius:6px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(6px);transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(216,178,99,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(7,16,12,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:14px max(5vw,18px);max-width:1290px;margin:0 auto}
+.logo{font:700 26px/1 "Playfair Display",serif;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a8a,var(--red) 55%,#6d0b12);box-shadow:0 0 14px rgba(200,32,44,.6)}
+.links{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:15px}
+.links a{text-decoration:none;color:var(--soft);padding:8px 0;transition:color .2s}.links a:hover{color:var(--gold)}
+nav .btn{min-height:42px;padding:0 18px}
+
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;overflow:hidden;
+ background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(216,178,99,.16),transparent 70%),radial-gradient(ellipse at 20% 100%,#0f2a1d,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.hero p{font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:22px;gap:12px}
+.stats b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Playfair Display",serif;color:var(--ink)}
+.stats span{font-size:13px;color:var(--soft)}
+.pic{position:relative}
+.lamp{position:absolute;left:50%;top:-140px;width:70%;height:200px;transform:translateX(-50%);pointer-events:none}
+.table{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7));position:relative}
+@media(prefers-reduced-motion:no-preference){.cue{animation:poke 2.8s ease-in-out infinite}.rv{transition:opacity .8s ease,transform .8s ease}.js .rv:not(.in){opacity:0;transform:translateY(28px)}}
+@keyframes poke{0%,100%{transform:translate(0,0)}50%{transform:translate(-24px,0)}}
+
+/* games */
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(216,178,99,.08);border:1px solid var(--line);margin-bottom:18px}
+.card .ico svg{width:30px;height:30px}
+.card p{margin:0;font-size:15px}
+.from{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.from b{color:var(--gold);font-weight:600}
+
+/* prices */
+.prices{background:var(--bg2)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:14px 6px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--gold);font-size:13px}
+td small{display:block;color:var(--soft);font-size:13px}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.calc{display:grid;gap:16px;background:linear-gradient(160deg,#10432c,#0a2a1c);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+label{display:grid;gap:7px;font-weight:500;font-size:14px;color:var(--ink)}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);min-height:48px;width:100%}
+select option{background:#0b1712}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.quick button:hover{border-color:var(--gold);color:var(--gold)}
+output{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:18px}
+output b{font:700 clamp(44px,6vw,64px)/1 "Playfair Display",serif;color:var(--gold)}
+output span{font-size:14px;color:#c4d4c9}
+
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.reel{position:relative;aspect-ratio:9/15;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.reel a.poster{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;color:var(--ink);
+ background:radial-gradient(circle at 50% 35%,rgba(19,128,79,.55),transparent 60%),linear-gradient(180deg,#0f2a1d,#050907)}
+.reel .play{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);transition:transform .3s}
+.reel a.poster:hover .play{transform:scale(1.1)}
+.reel .cap{position:absolute;left:18px;right:18px;bottom:18px;font-size:14px;color:var(--ink);display:flex;justify-content:space-between;gap:8px}
+.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.reel .ball{position:absolute;border-radius:50%}
+
+/* cafe */
+.menu{list-style:none;margin:0;padding:8px 28px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.menu li{display:flex;gap:12px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}.menu li:last-child{border:0}
+.menu span{flex:1;border-bottom:1px dotted rgba(216,178,99,.35);transform:translateY(-4px)}
+.menu em{font-style:normal;color:var(--gold);font-weight:600;white-space:nowrap}
+
+/* franchise */
+.franchise{background:radial-gradient(ellipse at 15% 50%,rgba(216,178,99,.14),transparent 55%),var(--bg2)}
+.franchise .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.ceo{position:relative;width:clamp(180px,24vw,280px)}
+.ceo img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--gold);padding:6px;background:var(--bg)}
+.ceo figcaption{text-align:center;margin-top:16px;font-size:14px;color:var(--soft)}.ceo figcaption b{display:block;font:600 22px "Playfair Display",serif;color:var(--ink)}
+
+/* visit */
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;margin:0 0 28px}
+dt{color:var(--gold);font-size:14px}dd{margin:0}
+.rating{display:flex;align-items:center;gap:16px;margin:0 0 28px}
+.rating b{font:700 52px/1 "Playfair Display",serif;color:var(--gold)}
+.rating span{color:var(--soft);font-size:15px}
+form.book{display:grid;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px}
+#msg{font-size:14px;margin:0}
+footer{border-top:1px solid var(--line);padding:32px max(5vw,18px);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+
+@media(max-width:900px){.hero .wrap,.split,.franchise .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.lamp{display:none}.reels{grid-template-columns:repeat(3,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel{scroll-snap-align:start}}
+@media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(3,78%)}.hero{padding-top:140px}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+<nav aria-label="Main">
+  <a class="logo" href="#top"><i aria-hidden="true"></i>Yo! BFF</a>
+  <div class="links"><a href="#play">Play</a><a href="#prices">Prices</a><a href="#reels">Videos</a><a href="#cafe">Café</a><a href="#franchise">Franchise</a><a href="#visit">Visit</a></div>
+  <a class="btn gold" href="tel:+919910146925">Book a table</a>
+</nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">Snooker lounge · Sector 22, Gurugram</span>
+   <h1>Where every frame feels <em>premium</em></h1>
+   <p>Pro-grade snooker and pool tables, PS4 gaming and a café serving hot momos and Maggi. Bring your best friends, Yo! BFF has the table ready.</p>
+   <div class="cta">
+    <a class="btn gold" href="#visit">Reserve a table</a>
+    <a class="btn line" href="#prices">See prices</a>
+   </div>
+   <div class="stats">
+    <div><b>5</b><span>Snooker and pool tables</span></div>
+    <div><b>4.7★</b><span>On Google</span></div>
+    <div><b>₹150</b><span>An hour, starting price</span></div>
+    <div><b>11:30</b><span>PM, open every day</span></div>
+   </div>
+  </div>
+  <div class="pic rv">
+   <svg class="lamp" viewBox="0 0 400 200" aria-hidden="true">
+    <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58e" stop-opacity=".35"/><stop offset="1" stop-color="#f3d58e" stop-opacity="0"/></linearGradient></defs>
+    <line x1="200" y1="0" x2="200" y2="60" stroke="#6b5530" stroke-width="2"/>
+    <path d="M120 96 Q200 46 280 96 Z" fill="#1d3b2a" stroke="#d8b263" stroke-width="1.5"/>
+    <path d="M128 96 L60 200 L340 200 L272 96 Z" fill="url(#cone)"/>
+    <ellipse cx="200" cy="96" rx="72" ry="5" fill="#ffe7a8"/>
+   </svg>
+   <svg class="table" viewBox="0 0 600 360" role="img" aria-label="A snooker table lit from above, balls racked and the cue lined up on the white ball">
+    <defs>
+     <radialGradient id="felt" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#1fa066"/><stop offset=".55" stop-color="#0f5a3a"/><stop offset="1" stop-color="#062a1a"/></radialGradient>
+     <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e361e"/><stop offset="1" stop-color="#2b140b"/></linearGradient>
+     <radialGradient id="r" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".45" stop-color="#c8202c"/><stop offset="1" stop-color="#5d0910"/></radialGradient>
+     <radialGradient id="w" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#efe6d2"/><stop offset="1" stop-color="#a99d85"/></radialGradient>
+     <radialGradient id="k" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#888"/><stop offset=".5" stop-color="#111"/><stop offset="1" stop-color="#000"/></radialGradient>
+     <radialGradient id="pk" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd0e0"/><stop offset=".5" stop-color="#e86a9a"/><stop offset="1" stop-color="#8a2a50"/></radialGradient>
+     <radialGradient id="bl" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#9cc4ff"/><stop offset=".5" stop-color="#1f5fd6"/><stop offset="1" stop-color="#0b2a66"/></radialGradient>
+     <circle id="ball" r="9" fill="url(#r)"/>
+    </defs>
+    <rect x="6" y="6" width="588" height="348" rx="26" fill="url(#wood)"/>
+    <rect x="12" y="12" width="576" height="336" rx="22" fill="none" stroke="#d8b263" stroke-opacity=".45"/>
+    <rect x="36" y="36" width="528" height="288" rx="6" fill="url(#felt)"/>
+    <g fill="#030604" stroke="#d8b263" stroke-opacity=".5"><circle cx="40" cy="40" r="14"/><circle cx="300" cy="34" r="12"/><circle cx="560" cy="40" r="14"/><circle cx="40" cy="320" r="14"/><circle cx="300" cy="326" r="12"/><circle cx="560" cy="320" r="14"/></g>
+    <line x1="146" y1="36" x2="146" y2="324" stroke="#e8f3ea" stroke-opacity=".5" stroke-width="1.5"/>
+    <path d="M146 136 A44 44 0 0 0 146 224" fill="none" stroke="#e8f3ea" stroke-opacity=".5" stroke-width="1.5"/>
+    <circle cx="146" cy="180" r="9" fill="#2f8f3e"/><circle cx="146" cy="136" r="9" fill="#a56a2a"/><circle cx="146" cy="224" r="9" fill="#e9c829"/>
+    <circle cx="300" cy="180" r="9" fill="url(#bl)"/>
+    <circle cx="410" cy="180" r="9" fill="url(#pk)"/>
+    <use href="#ball" x="432" y="180"/>
+    <use href="#ball" x="448" y="171"/><use href="#ball" x="448" y="189"/>
+    <use href="#ball" x="464" y="162"/><use href="#ball" x="464" y="180"/><use href="#ball" x="464" y="198"/>
+    <use href="#ball" x="480" y="153"/><use href="#ball" x="480" y="171"/><use href="#ball" x="480" y="189"/><use href="#ball" x="480" y="207"/>
+    <use href="#ball" x="496" y="144"/><use href="#ball" x="496" y="162"/><use href="#ball" x="496" y="180"/><use href="#ball" x="496" y="198"/><use href="#ball" x="496" y="216"/>
+    <circle cx="520" cy="180" r="9" fill="url(#k)"/>
+    <circle cx="118" cy="180" r="9" fill="url(#w)"/>
+    <g class="cue"><rect x="-222" y="177" width="326" height="6" rx="3" fill="#e0bd84"/><rect x="-222" y="176" width="110" height="8" rx="4" fill="#1a0f08"/><rect x="-112" y="176" width="4" height="8" fill="#d8b263"/><rect x="100" y="177" width="6" height="6" rx="2" fill="#3b78c4"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="play">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">The games</span>
+   <h2>Pick your <em>game</em></h2>
+   <p>Tournament-quality slate tables, straight cues and fresh chalk every time. Walk in, or call ahead to reserve your table.</p>
+  </div>
+  <div class="grid">
+   <article class="card rv">
+    <div class="ico"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="url(#r)"/></svg></div>
+    <h3>Snooker</h3>
+    <p>Three full-size slate tables, from the Wiraka M1 to Italian slate, for a proper frame.</p>
+    <div class="from">From <b>₹240</b> an hour</div>
+   </article>
+   <article class="card rv">
+    <div class="ico"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#e9c829"/><circle cx="15" cy="15" r="5.5" fill="#fff"/><text x="15" y="18" text-anchor="middle" font-size="7" font-weight="700" fill="#111">9</text></svg></div>
+    <h3>Pool</h3>
+    <p>Two pool tables for quick, fun games of 8-ball and 9-ball with the gang.</p>
+    <div class="from">From <b>₹160</b> an hour</div>
+   </article>
+   <article class="card rv">
+    <div class="ico"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="9" width="24" height="13" rx="6.5" fill="none" stroke="#d8b263" stroke-width="1.8"/><circle cx="10" cy="15.5" r="2" fill="#d8b263"/><circle cx="20" cy="14" r="1.3" fill="#d8b263"/><circle cx="22" cy="17" r="1.3" fill="#d8b263"/></svg></div>
+    <h3>PS4 gaming</h3>
+    <p>Solo or head to head on the PS4, perfect while you wait for a table.</p>
+    <div class="from">From <b>₹150</b> an hour</div>
+   </article>
+   <article class="card rv">
+    <div class="ico"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="8" width="17" height="14" rx="3" fill="none" stroke="#d8b263" stroke-width="1.8"/><path d="M20 13l7-4v12l-7-4z" fill="#d8b263"/></svg></div>
+    <h3>POV shot recording</h3>
+    <p>Film your best shots from the player's point of view and take the clip home.</p>
+    <div class="from">Ask at the counter</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band prices" id="prices">
+ <div class="wrap split">
+  <div class="rv">
+   <span class="kick">Prices</span>
+   <h2>Play by the minute, <em>save</em> by the hour</h2>
+   <table>
+    <thead><tr><th>Table</th><th class="n">Per minute</th><th class="n">Per hour</th></tr></thead>
+    <tbody id="rates"></tbody>
+   </table>
+  </div>
+  <form class="calc rv" id="calc" aria-label="Price calculator">
+   <h3>What will it cost?</h3>
+   <label>Table<select id="c-tab"></select></label>
+   <div class="row2">
+    <label>Hours<input id="c-h" type="number" inputmode="numeric" min="0" max="12" value="1"></label>
+    <label>Minutes<input id="c-m" type="number" inputmode="numeric" min="0" max="59" step="5" value="30"></label>
+   </div>
+   <div class="quick" id="quick"></div>
+   <output id="c-out" for="c-tab c-h c-m"><b id="c-total">₹0</b><span id="c-how"></span></output>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="reels">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">On Instagram</span>
+   <h2>See the lounge <em>in action</em></h2>
+   <p>Real moments from the tables. Follow <a href="https://www.instagram.com/yobff.snookerlounge/">@yobff.snookerlounge</a> for more.</p>
+  </div>
+  <div class="reels" id="reelbox"></div>
+ </div>
+</section>
+
+<section class="band prices" id="cafe">
+ <div class="wrap split">
+  <div class="rv">
+   <span class="kick">The café</span>
+   <h2>Fuel for the <em>next frame</em></h2>
+   <p>Hot Maggi, steamed momos and fresh omelettes, made to order and served right at your table so you never leave the game.</p>
+  </div>
+  <ul class="menu rv" aria-label="Café menu">
+   <li>Plain Maggi <span></span><em>₹40</em></li>
+   <li>Masala Maggi <span></span><em>₹50</em></li>
+   <li>Veg momos, 8 pcs <span></span><em>₹100</em></li>
+   <li>Paneer momos, 8 pcs <span></span><em>₹120</em></li>
+   <li>Chicken momos, 8 pcs <span></span><em>₹120</em></li>
+   <li>2 egg omelette <span></span><em>₹50</em></li>
+   <li>3 egg omelette <span></span><em>₹80</em></li>
+  </ul>
+ </div>
+</section>
+
+<section class="band" id="parties">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">Celebrate</span>
+   <h2>Birthdays, groups and <em>memberships</em></h2>
+  </div>
+  <div class="grid">
+   <article class="card rv"><h3>Birthday parties</h3><p>Tables, food and a space that's all yours. Tell us the headcount and we'll set it up.</p></article>
+   <article class="card rv"><h3>Group bookings</h3><p>Office outings, college gangs or a friends' night out. Reserve several tables together.</p></article>
+   <article class="card rv"><h3>Membership</h3><p>Play more and pay less with member rates for regular players.</p><div class="from"><span class="tbc">Plans to confirm</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="band franchise" id="franchise">
+ <div class="wrap">
+  <figure class="ceo rv" style="margin:0">
+   <img src="aman.jpg" alt="Mr. Aman, CEO of Yo! BFF" width="480" height="480">
+   <figcaption><b>Mr. Aman</b>CEO, Yo! BFF</figcaption>
+  </figure>
+  <div class="rv">
+   <span class="kick">Franchise and investment</span>
+   <h2>Bring Yo! BFF to <em>your city</em></h2>
+   <p>If you want to invest in Yo! BFF or open a franchise, please connect with Mr. Aman directly.</p>
+   <div class="cta" style="margin-bottom:0">
+    <a class="btn gold" href="tel:+919910146925">Call 99101 46925</a>
+    <a class="btn line" href="https://wa.me/919910146925?text=Hi%20Aman%2C%20I%27m%20interested%20in%20a%20Yo!%20BFF%20franchise.">WhatsApp Mr. Aman</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="visit">
+ <div class="wrap split">
+  <div class="rv">
+   <span class="kick">Visit</span>
+   <h2>Come and <em>play</em></h2>
+   <dl>
+    <dt>Address</dt><dd>457, Sector 22A Rd, Gurugram, Haryana <span class="tbc">To confirm</span></dd>
+    <dt>Hours</dt><dd>Every day, 10:00 AM to 11:30 PM</dd>
+    <dt>Phone</dt><dd><a href="tel:+919910146925">+91 99101 46925</a></dd>
+    <dt>Instagram</dt><dd><a href="https://www.instagram.com/yobff.snookerlounge/">@yobff.snookerlounge</a></dd>
+   </dl>
+   <div class="rating"><b>4.7★</b><span>On Google, from about 170 reviews</span></div>
+   <a class="btn line" href="https://www.google.com/maps/search/?api=1&query=Yo+BFF+Snooker+Lounge+Sector+22+Gurugram">Open in Google Maps</a>
+  </div>
+  <form class="book rv" id="book" novalidate>
+   <h3>Reserve a table</h3>
+   <div class="row2">
+    <label>Name<input id="f-name" required autocomplete="name"></label>
+    <label>Phone<input id="f-phone" type="tel" required autocomplete="tel"></label>
+   </div>
+   <div class="row2">
+    <label>Date<input id="f-date" type="date"></label>
+    <label>What for<select id="f-type"><option>Snooker</option><option>Pool</option><option>PS4 gaming</option><option>Birthday party</option><option>Membership</option><option>Franchise enquiry</option></select></label>
+   </div>
+   <label>Anything else<textarea id="f-note" rows="3"></textarea></label>
+   <button class="btn gold" type="submit">Send on WhatsApp</button>
+   <p id="msg" role="status">Opens WhatsApp with your request ready to send.</p>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© <span id="yr">2026</span> Yo! BFF Snooker Lounge, Gurugram</span>
+  <span><a href="tel:+919910146925">Call</a> · <a href="https://www.instagram.com/yobff.snookerlounge/">Instagram</a> · <a href="#top">Back to top</a></span>
+ </div>
+</footer>
+
+<script>
+{
+  document.documentElement.classList.add('js');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // sticky header
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > 30);
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // prices + calculator
+  const T = [
+    ['Snooker Table 1', 'Wiraka M1', 6, 360],
+    ['Snooker Table 2', 'Star Italian Slate', 5, 300],
+    ['Snooker Table 3', 'Bangalore Slate', 4, 240],
+    ['Pool Table 4', 'Blue', 3, 180],
+    ['Pool Table 5', 'Green', 3, 160],
+    ['PS4', 'Single player', 3, 150],
+    ['PS4', 'Double player', 3.5, 180]
+  ];
+  const rs = n => '₹' + (Number.isInteger(n) ? n.toLocaleString('en-IN') : n.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+  document.getElementById('rates').innerHTML = T.map(t => `<tr><td>${t[0]}<small>${t[1]}</small></td><td class="n">${rs(t[2])}</td><td class="n">${rs(t[3])}</td></tr>`).join('');
+  const sel = document.getElementById('c-tab'), h = document.getElementById('c-h'), m = document.getElementById('c-m');
+  sel.innerHTML = T.map((t, i) => `<option value="${i}">${t[0]}, ${t[1]}</option>`).join('');
+  document.getElementById('quick').innerHTML = [[0,30,'30 min'],[1,0,'1 hr'],[1,30,'1.5 hr'],[2,0,'2 hr']].map(q => `<button type="button" data-h="${q[0]}" data-m="${q[1]}">${q[2]}</button>`).join('');
+  const calc = () => {
+    const t = T[+sel.value || 0];
+    const mins = Math.max(0, (parseInt(h.value) || 0) * 60 + (parseInt(m.value) || 0));
+    const fullH = Math.floor(mins / 60), rest = mins % 60;
+    const total = fullH * t[3] + Math.min(rest * t[2], t[3]);
+    document.getElementById('c-total').textContent = rs(total);
+    const parts = [];
+    if (fullH) parts.push(`${fullH} hr × ${rs(t[3])}`);
+    if (rest) parts.push(`${rest} min × ${rs(t[2])}` + (rest * t[2] > t[3] ? ' (capped at the hourly rate)' : ''));
+    document.getElementById('c-how').textContent = mins ? parts.join(' + ') : 'Pick a time to see the price.';
+  };
+  const cf = document.getElementById('calc');
+  cf.addEventListener('input', calc);
+  cf.addEventListener('submit', e => e.preventDefault());
+  document.getElementById('quick').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    h.value = b.dataset.h; m.value = b.dataset.m; calc();
+  });
+  calc();
+
+  // Instagram reels: live embeds on the real site, tap-to-watch cards elsewhere
+  const REELS = ['DGXYGZNP9fj', 'DfJkQWKMUpB', 'DUUuJrLkmeY'];
+  const live = /^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname);
+  const box = document.getElementById('reelbox');
+  box.innerHTML = REELS.map((id, i) => `<div class="reel rv">
+    <a class="poster" href="https://www.instagram.com/reel/${id}/" aria-label="Watch reel ${i + 1} on Instagram">
+      <span class="ball" style="width:34px;height:34px;left:18%;top:18%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8202c 55%,#5d0910)"></span>
+      <span class="ball" style="width:22px;height:22px;right:22%;top:30%;background:radial-gradient(circle at 35% 30%,#fff,#e8dfcc 60%,#a99d85)"></span>
+      <span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#f2ebdc"/></svg></span>
+      <span class="cap"><span>Reel ${i + 1}</span><span>Watch on Instagram</span></span>
+    </a>
+    ${live ? `<iframe src="https://www.instagram.com/reel/${id}/embed/" title="Yo! BFF reel ${i + 1}" loading="lazy" allowfullscreen scrolling="no"></iframe>` : ''}
+  </div>`).join('');
+  box.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // booking form -> WhatsApp
+  const f = document.getElementById('book'), msg = document.getElementById('msg');
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    if (!v('f-name') || !v('f-phone')) { msg.textContent = 'Please add your name and phone number.'; return; }
+    const text = `Hi Yo! BFF, I'd like to book: ${v('f-type')}` + (v('f-date') ? ` on ${v('f-date')}` : '') +
+      `. Name: ${v('f-name')}, phone: ${v('f-phone')}.` + (v('f-note') ? ` ${v('f-note')}` : '');
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/919910146925?text=' + encodeURIComponent(text); a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+    msg.textContent = 'If WhatsApp did not open, message us on +91 99101 46925.';
+  });
+}
+</script>
+</body>
+</html>
