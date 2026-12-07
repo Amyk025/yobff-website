@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#07100c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Pinyon+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: premium members' lounge, confident and warm; quiet luxury, never loud
    IDEA: a private snooker room at night: one hanging lamp, polished brass, baize glowing in the dark
@@ -52,12 +52,12 @@ nav .btn{min-height:42px;padding:0 18px}
 /* hero */
 .hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;overflow:hidden;
  background:radial-gradient(ellipse 60% 55% at 72% 42%,rgba(216,178,99,.16),transparent 70%),radial-gradient(ellipse at 20% 100%,#0f2a1d,transparent 60%),var(--bg)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;width:100%}
 .hero p{font-size:18px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 40px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);padding-top:22px;gap:12px}
 .stats b{display:block;font:700 clamp(26px,3vw,34px)/1.1 "Playfair Display",serif;color:var(--ink)}
-.stats span{font-size:13px;color:var(--soft)}
+.stats span{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:4px}
 .pic{position:relative}
 .lamp{position:absolute;left:50%;top:-140px;width:70%;height:200px;transform:translateX(-50%);pointer-events:none}
 .table{width:100%;height:auto;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.7));position:relative}
@@ -90,29 +90,66 @@ output{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:18px}
 output b{font:700 clamp(44px,6vw,64px)/1 "Playfair Display",serif;color:var(--gold)}
 output span{font-size:14px;color:#c4d4c9}
 
-/* reels */
-#reels{background:radial-gradient(ellipse 70% 60% at 50% 70%,rgba(19,128,79,.28),transparent 70%),radial-gradient(ellipse 40% 40% at 85% 10%,rgba(216,178,99,.12),transparent 70%),var(--bg);overflow:hidden}
-.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:40px}
-.reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 6px rgba(216,178,99,.05);transition:transform .4s,box-shadow .4s}
-.reel:nth-child(even){transform:translateY(28px)}
-.reel:hover{box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 0 6px rgba(216,178,99,.18)}
-.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.reel::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
-.snd{position:absolute;right:12px;bottom:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
-.snd svg{width:20px;height:20px}
-.reel .tag{position:absolute;left:14px;bottom:20px;z-index:2;font-size:13px;color:#f2ebdc}
+/* reels: theatre */
+#reels{background:radial-gradient(ellipse 60% 50% at 30% 55%,rgba(19,128,79,.22),transparent 70%),var(--bg);overflow:hidden}
+.theatre{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:44px}
+.stage{position:relative;justify-self:center;width:100%}
+.ambient{position:absolute;inset:-12%;width:124%;height:124%;filter:blur(60px) saturate(1.4);opacity:.75;transform:translateZ(0);pointer-events:none;border-radius:50%}
+.screen{position:relative;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:1px solid rgba(216,178,99,.45);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06)}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.screen::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(transparent,rgba(0,0,0,.7));pointer-events:none}
+.now{position:absolute;left:20px;right:72px;bottom:24px;z-index:2}
+.now small{display:block;color:var(--gold);font-size:13px}
+.now b{font:600 20px/1.2 "Playfair Display",serif;color:#fff}
+.snd,.pp{position:absolute;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.snd{right:16px;bottom:22px}.pp{right:16px;top:16px}
+.snd svg,.pp svg{width:20px;height:20px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15);z-index:3}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9c97f,#c49a48)}
+.playlist{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.playlist button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border-radius:18px;border:1px solid transparent;cursor:pointer;transition:background .3s,border-color .3s;position:relative;overflow:hidden}
+.playlist button:hover{background:rgba(255,255,255,.03)}
+.playlist button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.playlist button[aria-current=true]{background:rgba(216,178,99,.07);border-color:var(--line)}
+.playlist img{width:64px;height:88px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.playlist b{display:block;font:600 19px/1.25 "Playfair Display",serif;color:var(--ink)}
+.playlist span{font-size:14px;color:var(--soft)}
+.playlist em{font-style:normal;font-size:13px;color:var(--gold);white-space:nowrap}
+.playlist .pl{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--gold)}
+.follow{margin-top:20px;font-size:15px;color:var(--soft)}
+
+/* founder */
+.founder{background:radial-gradient(ellipse at 80% 40%,rgba(216,178,99,.13),transparent 55%),var(--bg2);overflow:hidden}
+.founder .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.portrait{position:relative;isolation:isolate;max-width:400px;justify-self:center;width:100%}
+.portrait::before{content:"";position:absolute;inset:-18px;border:1px solid var(--line);border-radius:50%}
+.portrait::after{content:"";position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(216,178,99,.18),transparent 65%);z-index:-1}
+.portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid var(--gold);filter:contrast(1.05)}
+.portrait .badge{position:absolute;left:50%;transform:translateX(-50%);bottom:-14px;white-space:nowrap;background:linear-gradient(180deg,#e9c97f,#c49a48);color:#1a1206;border-radius:999px;padding:10px 18px;font:600 14px Inter,sans-serif;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.founder blockquote{margin:0 0 24px;font:italic 600 clamp(22px,2.6vw,30px)/1.35 "Playfair Display",serif;color:var(--ink);max-width:28ch}
+.sig{font:400 clamp(44px,5vw,60px)/1 "Pinyon Script",cursive;color:var(--gold);margin:8px 0 4px}
+.role{font-size:15px;color:var(--soft);letter-spacing:.02em}
+
+/* ticker + grain + divider */
+.ticker{overflow:hidden;border-block:1px solid var(--line);background:#050b08;padding:16px 0}
+.ticker div{display:flex;gap:48px;width:max-content;font:italic 600 22px "Playfair Display",serif;color:var(--soft)}
+.ticker span{display:flex;align-items:center;gap:48px;white-space:nowrap}
+.ticker span::after{content:"";width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#c8202c 55%,#5d0910)}
+@media(prefers-reduced-motion:no-preference){.ticker div{animation:tick 40s linear infinite}}
+@keyframes tick{to{transform:translateX(-50%)}}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--gold);color:#1a1206}
+html{scrollbar-color:#3a4a40 var(--bg)}
+.hero .spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--mx,70%) var(--my,40%),rgba(243,213,142,.09),transparent 60%)}
+.franchise-cta{text-align:center}
+.franchise-cta p{margin-inline:auto}
+.franchise-cta .cta{justify-content:center;margin-bottom:0}
+
 /* cafe */
 .menu{list-style:none;margin:0;padding:8px 28px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
 .menu li{display:flex;gap:12px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line)}.menu li:last-child{border:0}
 .menu span{flex:1;border-bottom:1px dotted rgba(216,178,99,.35);transform:translateY(-4px)}
 .menu em{font-style:normal;color:var(--gold);font-weight:600;white-space:nowrap}
-
-/* franchise */
-.franchise{background:radial-gradient(ellipse at 15% 50%,rgba(216,178,99,.14),transparent 55%),var(--bg2)}
-.franchise .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
-.ceo{position:relative;width:clamp(180px,24vw,280px)}
-.ceo img{width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--gold);padding:6px;background:var(--bg)}
-.ceo figcaption{text-align:center;margin-top:16px;font-size:14px;color:var(--soft)}.ceo figcaption b{display:block;font:600 22px "Playfair Display",serif;color:var(--ink)}
 
 /* visit */
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;margin:0 0 28px}
@@ -125,8 +162,8 @@ form.book{display:grid;gap:16px;background:var(--card);border:1px solid var(--li
 footer{border-top:1px solid var(--line);padding:32px max(5vw,18px);font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 
-@media(max-width:900px){.hero .wrap,.split,.franchise .wrap{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.lamp{display:none}.reels{grid-template-columns:repeat(4,minmax(220px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.reel{scroll-snap-align:start}.reel:nth-child(even){transform:none}}
-@media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.reels{grid-template-columns:repeat(4,72%)}.hero{padding-top:140px}}
+@media(max-width:900px){.hero .wrap,.split,.founder .wrap,.theatre{grid-template-columns:minmax(0,1fr)}.stage{max-width:360px}.hero{min-height:0}.lamp{display:none}}
+@media(max-width:600px){.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.playlist{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory}.playlist li{scroll-snap-align:start}.portrait::before{inset:-10px}.hero{padding-top:140px}}
 </style>
 </head>
 <body>
@@ -134,13 +171,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header id="hdr">
 <nav aria-label="Main">
   <a class="logo" href="#top"><i aria-hidden="true"></i>Yo! BFF</a>
-  <div class="links"><a href="#play">Play</a><a href="#prices">Prices</a><a href="#reels">Videos</a><a href="#cafe">Café</a><a href="#franchise">Franchise</a><a href="#visit">Visit</a></div>
+  <div class="links"><a href="#play">Play</a><a href="#prices">Prices</a><a href="#reels">Videos</a><a href="#cafe">Café</a><a href="#founder">Founder</a><a href="#franchise">Franchise</a><a href="#visit">Visit</a></div>
   <a class="btn gold" href="tel:+919910146925">Book a table</a>
 </nav>
 </header>
 
 <main id="top">
-<section class="band hero">
+<section class="band hero" id="hero"><div class="spot" aria-hidden="true"></div>
  <div class="wrap">
   <div class="rv">
    <span class="kick">Snooker lounge · Sector 22, Gurugram</span>
@@ -197,6 +234,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </div>
  </div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div>
+ <span>Snooker</span><span>Pool</span><span>PS4 gaming</span><span>Café</span><span>Birthday parties</span><span>Memberships</span><span>POV shot recording</span>
+ <span>Snooker</span><span>Pool</span><span>PS4 gaming</span><span>Café</span><span>Birthday parties</span><span>Memberships</span><span>POV shot recording</span>
+</div></div>
 
 <section class="band" id="play">
  <div class="wrap">
@@ -262,13 +304,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="rv">
    <span class="kick">Videos</span>
    <h2>See the lounge <em>in action</em></h2>
-   <p>Real moments from our tables. Tap the speaker for sound. Follow <a href="https://www.instagram.com/yobff.snookerlounge/">@yobff.snookerlounge</a> for more.</p>
+   <p>Real moments from our tables. Pick a clip, tap the speaker for sound.</p>
   </div>
-  <div class="reels" id="reelbox">
-   <div class="reel rv"><video src="videos/reel1.mp4" poster="videos/reel1.jpg" muted loop playsinline preload="metadata" aria-label="Lining up a shot on the snooker table"></video></div>
-   <div class="reel rv"><video src="videos/reel2.mp4" poster="videos/reel2.jpg" muted loop playsinline preload="metadata" aria-label="A crowd watching a challenge match at Yo! BFF"></video></div>
-   <div class="reel rv"><video src="videos/reel3.mp4" poster="videos/reel3.jpg" muted loop playsinline preload="metadata" aria-label="Trick shot on the pool table"></video></div>
-   <div class="reel rv"><video src="videos/reel4.mp4" poster="videos/reel4.jpg" muted loop playsinline preload="metadata" aria-label="A frame in progress at the lounge"></video></div>
+  <div class="theatre">
+   <div class="stage rv">
+    <canvas class="ambient" id="amb" width="18" height="32" aria-hidden="true"></canvas>
+    <div class="screen">
+     <video id="sv" muted playsinline preload="metadata"></video>
+     <button class="pp" id="pp" type="button" aria-label="Pause"></button>
+     <div class="now"><small id="nowN">Now playing</small><b id="nowT"></b></div>
+     <button class="snd" id="snd" type="button" aria-label="Turn sound on"></button>
+     <div class="bar"><i id="bar"></i></div>
+    </div>
+   </div>
+   <div class="rv">
+    <ol class="playlist" id="pl"></ol>
+    <p class="follow">More on Instagram at <a href="https://www.instagram.com/yobff.snookerlounge/">@yobff.snookerlounge</a></p>
+   </div>
   </div>
  </div>
 </section>
@@ -306,20 +358,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  </div>
 </section>
 
-<section class="band franchise" id="franchise">
+<section class="band founder" id="founder">
  <div class="wrap">
-  <figure class="ceo rv" style="margin:0">
-   <img src="aman.jpg" alt="Mr. Aman, CEO of Yo! BFF" width="480" height="480">
-   <figcaption><b>Mr. Aman</b>CEO, Yo! BFF</figcaption>
+  <figure class="portrait rv" style="margin:0">
+   <img src="aman.jpg" alt="Aman, Founder and CEO of Yo! BFF" width="480" height="480">
+   <span class="badge">Founder and CEO</span>
   </figure>
   <div class="rv">
-   <span class="kick">Franchise and investment</span>
-   <h2>Bring Yo! BFF to <em>your city</em></h2>
-   <p>If you want to invest in Yo! BFF or open a franchise, please connect with Mr. Aman directly.</p>
-   <div class="cta" style="margin-bottom:0">
-    <a class="btn gold" href="tel:+919910146925">Call 99101 46925</a>
-    <a class="btn line" href="https://wa.me/919910146925?text=Hi%20Aman%2C%20I%27m%20interested%20in%20a%20Yo!%20BFF%20franchise.">WhatsApp Mr. Aman</a>
-   </div>
+   <span class="kick">Meet the founder</span>
+   <blockquote>Built for people who love the game, and the friends they play it with.</blockquote>
+   <p>Aman founded Yo! BFF to give Gurugram a snooker lounge that feels premium without feeling stiff: pro-grade tables, fair prices, good food and a place where friends can spend the whole evening.</p>
+   <div class="sig">Aman</div>
+   <div class="role">Founder and CEO, Yo! BFF Snooker Lounge</div>
+  </div>
+ </div>
+</section>
+
+<section class="band franchise-cta" id="franchise">
+ <div class="wrap rv">
+  <span class="kick">Franchise and investment</span>
+  <h2>Bring Yo! BFF to <em>your city</em></h2>
+  <p>If you want to invest in Yo! BFF or open a franchise, please connect with Mr. Aman directly on 99101 46925.</p>
+  <div class="cta">
+   <a class="btn gold" href="tel:+919910146925">Call Mr. Aman</a>
+   <a class="btn line" href="https://wa.me/919910146925?text=Hi%20Aman%2C%20I%27m%20interested%20in%20a%20Yo!%20BFF%20franchise.">WhatsApp</a>
   </div>
  </div>
 </section>
@@ -412,26 +474,63 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   });
   calc();
 
-  // reels: autoplay muted when on screen, tap speaker for sound
-  const ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>';
-  const OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
-  const vids = [...document.querySelectorAll('.reel video')];
-  vids.forEach(v => {
-    const b = document.createElement('button');
-    b.className = 'snd'; b.type = 'button'; b.innerHTML = OFF; b.setAttribute('aria-label', 'Turn sound on');
-    b.addEventListener('click', () => {
-      const turnOn = v.muted;
-      vids.forEach(o => { o.muted = true; o.nextSibling && (o.nextSibling.innerHTML = OFF); });
-      v.muted = !turnOn; b.innerHTML = turnOn ? ON : OFF; b.setAttribute('aria-label', turnOn ? 'Mute' : 'Turn sound on');
-      v.play().catch(() => {});
-    });
-    v.after(b);
-    v.addEventListener('click', () => v.paused ? v.play().catch(() => {}) : v.pause());
+  // hero spotlight follows the pointer
+  const hero = document.getElementById('hero');
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
+
+  // video theatre
+  const CLIPS = [
+    ['reel1', 'Building focus, one shot at a time', 'Player POV', '0:17'],
+    ['reel2', 'The challenge match', 'Crowd at the table', '0:23'],
+    ['reel3', 'Trick shot under the lights', 'Pool', '0:10'],
+    ['reel4', 'Frames at the lounge', 'Snooker', '0:21']
+  ];
+  const ICON = {
+    on: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>',
+    off: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
+  };
+  const sv = document.getElementById('sv'), pl = document.getElementById('pl'), snd = document.getElementById('snd'), pp = document.getElementById('pp');
+  const bar = document.getElementById('bar'), amb = document.getElementById('amb'), actx = amb.getContext('2d');
+  pl.innerHTML = CLIPS.map((c, i) => `<li><button type="button" data-i="${i}"><img src="videos/${c[0]}.jpg" alt="" width="64" height="88" loading="lazy"><span><b>${c[1]}</b><span>${c[2]}</span></span><em>${c[3]}</em><i class="pl"></i></button></li>`).join('');
+  const btns = [...pl.querySelectorAll('button')];
+  let cur = 0, inView = false;
+  const setIcons = () => { snd.innerHTML = sv.muted ? ICON.off : ICON.on; snd.setAttribute('aria-label', sv.muted ? 'Turn sound on' : 'Mute'); pp.innerHTML = sv.paused ? ICON.play : ICON.pause; pp.setAttribute('aria-label', sv.paused ? 'Play' : 'Pause'); };
+  const load = (i, autoplay) => {
+    cur = (i + CLIPS.length) % CLIPS.length;
+    const c = CLIPS[cur];
+    sv.src = `videos/${c[0]}.mp4`; sv.poster = `videos/${c[0]}.jpg`;
+    document.getElementById('nowT').textContent = c[1];
+    document.getElementById('nowN').textContent = `Clip ${cur + 1} of ${CLIPS.length}`;
+    btns.forEach((b, k) => { b.setAttribute('aria-current', k === cur); b.querySelector('.pl').style.width = '0'; });
+    bar.style.width = '0';
+    if (autoplay) sv.play().catch(() => {});
+    setIcons();
+  };
+  btns.forEach(b => b.addEventListener('click', () => load(+b.dataset.i, true)));
+  sv.addEventListener('ended', () => load(cur + 1, true));
+  sv.addEventListener('play', setIcons); sv.addEventListener('pause', setIcons);
+  sv.addEventListener('timeupdate', () => {
+    const w = sv.duration ? (sv.currentTime / sv.duration * 100) + '%' : '0';
+    bar.style.width = w; btns[cur].querySelector('.pl').style.width = w;
+  });
+  sv.addEventListener('click', () => sv.paused ? sv.play().catch(() => {}) : sv.pause());
+  pp.addEventListener('click', () => sv.paused ? sv.play().catch(() => {}) : sv.pause());
+  snd.addEventListener('click', () => { sv.muted = !sv.muted; if (sv.paused) sv.play().catch(() => {}); setIcons(); });
+  // ambient light: paint tiny frames behind the screen
+  const paint = () => { if (!sv.paused && inView && sv.readyState >= 2) { try { actx.drawImage(sv, 0, 0, amb.width, amb.height); } catch (e) {} } requestAnimationFrame(paint); };
+  sv.addEventListener('loadeddata', () => { try { actx.drawImage(sv, 0, 0, amb.width, amb.height); } catch (e) {} });
+  requestAnimationFrame(paint);
   const vio = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
-  }), {threshold: .35});
-  vids.forEach(v => vio.observe(v));
+    inView = e.isIntersecting;
+    if (inView) sv.play().catch(() => {}); else sv.pause();
+  }), {threshold: .4});
+  vio.observe(sv);
+  load(0, false);
 
   // booking form -> WhatsApp
   const f = document.getElementById('book'), msg = document.getElementById('msg');
