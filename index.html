@@ -130,6 +130,34 @@ output span{font-size:14px;color:#c4d4c9}
 .sig{font:400 clamp(44px,5vw,60px)/1 "Pinyon Script",cursive;color:var(--gold);margin:8px 0 4px}
 .role{font-size:15px;color:var(--soft);letter-spacing:.02em}
 
+/* software */
+.soft{background:radial-gradient(ellipse 55% 50% at 75% 45%,rgba(31,95,214,.10),transparent 70%),radial-gradient(ellipse at 20% 80%,rgba(216,178,99,.10),transparent 60%),var(--bg)}
+.soft .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.usp{list-style:none;padding:0;margin:24px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+.usp li{padding-left:30px;position:relative;font-size:15px;color:var(--soft)}
+.usp li b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.usp li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3d58e,#c49a48 60%,#6b5326)}
+.dash{background:#0c1511;border:1px solid var(--line);border-radius:22px;box-shadow:0 40px 80px rgba(0,0,0,.55),0 0 0 8px rgba(216,178,99,.04);overflow:hidden;font-size:13px}
+.dash .top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:#09110d}
+.dash .top i{width:10px;height:10px;border-radius:50%;background:#3a4a40}.dash .top i:first-child{background:#c8202c}
+.dash .top span{margin-left:10px;color:var(--soft)}
+.dash .body{padding:18px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{color:var(--soft);display:block}.kpi b{font:700 22px/1.2 "Playfair Display",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr));gap:10px}
+.tbl{border-radius:14px;padding:12px;border:1px solid var(--line);background:rgba(19,128,79,.10)}
+.tbl.on{background:linear-gradient(160deg,rgba(19,128,79,.45),rgba(10,42,28,.6));border-color:rgba(47,180,110,.5)}
+.tbl small{display:block;color:var(--soft)}
+.tbl b{display:block;font-variant-numeric:tabular-nums;font-size:17px;color:var(--ink);margin:4px 0 2px}
+.tbl em{font-style:normal;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.tbl.idle b{color:var(--soft);font-size:14px}
+.order{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px dashed var(--line);color:var(--soft)}
+.order b{color:var(--ink);font-weight:500}
+.dnote{font-size:12px;color:var(--soft);margin:12px 4px 0;text-align:right}
+@media(max-width:900px){.soft .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.usp{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:18px}}
+
 /* ticker + grain + divider */
 .ticker{overflow:hidden;border-block:1px solid var(--line);background:#050b08;padding:16px 0}
 .ticker div{display:flex;gap:48px;width:max-content;font:italic 600 22px "Playfair Display",serif;color:var(--soft)}
@@ -171,7 +199,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header id="hdr">
 <nav aria-label="Main">
   <a class="logo" href="#top"><i aria-hidden="true"></i>Yo! BFF</a>
-  <div class="links"><a href="#play">Play</a><a href="#prices">Prices</a><a href="#reels">Videos</a><a href="#cafe">Café</a><a href="#founder">Founder</a><a href="#franchise">Franchise</a><a href="#visit">Visit</a></div>
+  <div class="links"><a href="#play">Play</a><a href="#prices">Prices</a><a href="#reels">Videos</a><a href="#cafe">Café</a><a href="#founder">Founder</a><a href="#software">Software</a><a href="#franchise">Franchise</a><a href="#visit">Visit</a></div>
   <a class="btn gold" href="tel:+919910146925">Book a table</a>
 </nav>
 </header>
@@ -374,6 +402,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
  </div>
 </section>
 
+<section class="band soft" id="software">
+ <div class="wrap">
+  <div class="rv">
+   <span class="kick">For club owners</span>
+   <h2>Run your club like we do, with <em>our own software</em></h2>
+   <p>We built a table billing and club management dashboard to run Yo! BFF every day. Now it's available for other snooker, pool and gaming clubs.</p>
+   <ul class="usp">
+    <li><b>Live table timers</b>Start and stop a table in one tap. Billing runs by the minute or by the hour, automatically.</li>
+    <li><b>Café on the same bill</b>Add food and drinks to a table and get one combined bill.</li>
+    <li><b>Instant bills</b>Close a table and share the bill on WhatsApp or print it.</li>
+    <li><b>Memberships</b>Track members, member rates and prepaid balances.</li>
+    <li><b>Daily reports</b>See sales, busy hours and table usage at a glance.</li>
+    <li><b>Any device</b>Works on a laptop, tablet or phone at the counter.</li>
+   </ul>
+   <div class="cta" style="margin-bottom:0">
+    <a class="btn gold" href="https://wa.me/919910146925?text=Hi%20Aman%2C%20I%27m%20interested%20in%20your%20club%20management%20dashboard.">Get a demo from Mr. Aman</a>
+    <a class="btn line" href="tel:+919910146925">Call 99101 46925</a>
+   </div>
+  </div>
+  <div class="rv">
+   <div class="dash" role="img" aria-label="Illustration of the club dashboard with live table timers, today's sales and a café order">
+    <div class="top"><i></i><i></i><i></i><span>Club dashboard · Today</span></div>
+    <div class="body">
+     <div class="kpis">
+      <div class="kpi"><small>Today's sales</small><b id="d-sales">₹8,460</b></div>
+      <div class="kpi"><small>Tables in use</small><b>3 / 5</b></div>
+      <div class="kpi"><small>Café orders</small><b>14</b></div>
+     </div>
+     <div class="tables" id="d-tables"></div>
+     <div class="order"><span><b>Table 2</b> · 2 × Paneer momos, 1 × Masala Maggi</span><span>₹290</span></div>
+    </div>
+   </div>
+   <p class="dnote">Illustration with sample numbers</p>
+  </div>
+ </div>
+</section>
+
 <section class="band franchise-cta" id="franchise">
  <div class="wrap rv">
   <span class="kick">Franchise and investment</span>
@@ -531,6 +596,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   }), {threshold: .4});
   vio.observe(sv);
   load(0, false);
+
+  // dashboard illustration: live ticking table timers
+  const DT = [['Table 1', 6, 2532], ['Table 2', 5, 1405], ['Table 3', 4, 0], ['Table 4', 3, 845], ['Table 5', 3, 0]];
+  const dtb = document.getElementById('d-tables');
+  const pad = n => String(n).padStart(2, '0');
+  const drawT = () => {
+    dtb.innerHTML = DT.map(t => t[2] ? `<div class="tbl on"><small>${t[0]}</small><b>${pad(Math.floor(t[2] / 3600))}:${pad(Math.floor(t[2] / 60) % 60)}:${pad(t[2] % 60)}</b><em>₹${Math.ceil(t[2] / 60) * t[1]}</em></div>` : `<div class="tbl idle"><small>${t[0]}</small><b>Free</b><em>Start</em></div>`).join('');
+  };
+  drawT();
+  setInterval(() => { DT.forEach(t => { if (t[2]) t[2]++; }); drawT(); }, 1000);
 
   // booking form -> WhatsApp
   const f = document.getElementById('book'), msg = document.getElementById('msg');
