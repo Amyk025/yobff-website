@@ -246,6 +246,9 @@
     v.addEventListener('ended', () => { b.hidden = false; v.controls = false; v.currentTime = 0; });
   });
 
+  /* decorative loops: stop for reduced motion or data saver */
+  $$('video.loop').forEach(v => { if (reduce || (navigator.connection && navigator.connection.saveData)) { v.removeAttribute('autoplay'); v.pause(); } });
+
   /* TableTally feature tabs */
   const ft = $('#ftabs');
   if (ft) {

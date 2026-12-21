@@ -58,7 +58,7 @@ Pushing or merging into `main` deploys automatically to GitHub Pages and to Clou
 
 ## Media
 
-All photos, screens and videos come from Yo! BFF's own reels and the TableTally videos. Nothing is stock or AI generated. Experiences without a real photo yet (PS4, café) show a typographic panel marked "Photo coming soon"; replace them with real photos when available.
+Lounge photos, screens and videos come from Yo! BFF's own reels and the TableTally videos. Nothing is AI generated. The PS4 and café panels use free Pexels photos (Pexels licence, marked "Representative photo" on the site): `assets/ps4.webp` (pexels.com/photo/4408312) and `assets/cafe.mp4` with `assets/cafe-poster.webp` (photos 30506288, 18803174, 10934498). Swap them for real lounge photos when available.
 
 | Path | What it is |
 | --- | --- |

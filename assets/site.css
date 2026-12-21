@@ -427,3 +427,5 @@ footer a{text-decoration:none;color:#cfc8ba;transition:color .3s}footer a:hover{
 .line-rv>span{display:block}
 main>section,main>div{overflow-x:clip}
 h1,h2{overflow-wrap:break-word}
+.plate video{width:100%;height:100%;object-fit:cover;display:block}
+.plate .rep{position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.04em;color:rgba(242,235,221,.6)}
