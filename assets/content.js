@@ -10,7 +10,7 @@ window.YOBFF = {
   instagram: 'yobff.snookerlounge',
   address: '457, Sector 22A Rd, Cartarpuri Alias Daulatpur Nas, Sector 22, Gurugram, Haryana 122015',
   addressShort: 'Sector 22, Gurugram',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Yo+BFF+Snooker+Lounge+Sector+22+Gurugram',
+  mapsUrl: 'https://maps.google.com/?cid=16172996943915706762',
   mapsEmbed: 'https://www.google.com/maps?q=Yo+BFF+Snooker+Lounge+Sector+22+Gurugram&output=embed',
   hours: { text: 'Every day, 10:00 AM to 11:30 PM', open: '10:00', close: '23:30' },
 

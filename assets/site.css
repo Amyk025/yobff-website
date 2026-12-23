@@ -93,7 +93,9 @@ p{margin:0 0 1.1em;max-width:62ch;color:var(--soft)}
 .hero-media video.on{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,9,8,.55) 0%,rgba(8,9,8,.15) 35%,rgba(8,9,8,.55) 70%,rgba(8,9,8,.96) 100%),radial-gradient(ellipse 80% 70% at 20% 80%,rgba(8,9,8,.6),transparent 70%)}
 .hero .wrap{width:100%}
-.hero h1{max-width:13ch;margin-bottom:28px}
+.hero h1{margin:0;letter-spacing:inherit}
+.hero h1 .label{letter-spacing:normal}
+.hero h1 .display{display:block;max-width:13ch;margin-bottom:28px}
 .hero .lead{max-width:44ch;color:#ddd5c6}
 .hero-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(242,235,221,.16);font-size:14px;color:#cfc8ba}
 .hero-meta a{color:var(--gold);text-decoration:none}
